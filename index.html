@@ -12,14 +12,14 @@
             font-family: 'Inter', sans-serif;
         }
         
-        .gradient-bg {
-            background-color: #111827; /* Dark static background */
+        .dark-theme-bg {
+            background-color: #1F2937; /* Dark Gray background */
         }
         
         .glass-card {
-            background: rgba(255, 255, 255, 0.1);
+            background: rgba(255, 255, 255, 0.08);
             backdrop-filter: blur(15px);
-            border: 1px solid rgba(255, 255, 255, 0.2);
+            border: 1px solid rgba(255, 255, 255, 0.15);
             box-shadow: 0 8px 32px rgba(0, 0, 0, 0.1);
         }
         
@@ -44,30 +44,16 @@
             box-shadow: 0 0 20px rgba(255, 255, 255, 0.1);
         }
         
-        .scenario-btn {
+        .scenario-btn, .currency-btn {
             transition: all 0.3s ease;
             transform: scale(1);
         }
         
-        .scenario-btn:hover {
+        .scenario-btn:hover, .currency-btn:hover {
             transform: scale(1.05);
         }
         
-        .scenario-btn.active {
-            background: rgba(255, 255, 255, 0.2);
-            border-color: rgba(255, 255, 255, 0.5);
-        }
-        
-        .currency-btn {
-            transition: all 0.3s ease;
-            transform: scale(1);
-        }
-        
-        .currency-btn:hover {
-            transform: scale(1.05);
-        }
-        
-        .currency-btn.active {
+        .scenario-btn.active, .currency-btn.active {
             background: rgba(255, 255, 255, 0.2);
             border-color: rgba(255, 255, 255, 0.5);
         }
@@ -90,7 +76,7 @@
         }
     </style>
 </head>
-<body class="gradient-bg min-h-screen">
+<body class="dark-theme-bg min-h-screen">
     <div class="container mx-auto px-4 py-8">
         <!-- Header -->
         <div class="text-center mb-12">
@@ -128,9 +114,9 @@
             </div>
         </div>
 
-        <div class="max-w-7xl mx-auto grid lg:grid-cols-2 gap-8">
-            <!-- Input Panel -->
-            <div class="space-y-6">
+        <div class="max-w-7xl mx-auto grid lg:grid-cols-3 gap-8">
+            <!-- Input Panel (Wider) -->
+            <div class="lg:col-span-2 space-y-6">
                 <!-- Currency Selection -->
                 <div class="glass-card rounded-2xl p-6">
                     <h2 class="text-2xl font-bold text-white mb-6 flex items-center">
@@ -262,8 +248,8 @@
                 </div>
             </div>
 
-            <!-- Results Panel -->
-            <div>
+            <!-- Results Panel (Narrower) -->
+            <div class="lg:col-span-1">
                 <div class="sticky top-8 space-y-6">
                     <!-- Main Result -->
                     <div class="result-card rounded-2xl p-8 text-white text-center slide-up">
@@ -505,12 +491,11 @@
             document.getElementById('yearly-loss').textContent = formatNumber(yearlyLoss);
             document.getElementById('five-year-loss').textContent = formatNumber(fiveYearLoss);
             document.getElementById('daily-loss').textContent = formatNumber(dailyLoss);
-            document.getElementById('formula-p').textContent = formatNumber(currentPrice);
+            document.getElementById('formula-p').textContent = `${currentPrice.toLocaleString('ru-RU')} ${currencySymbol}`;
             document.getElementById('formula-n').textContent = currentQuantity;
             document.getElementById('formula-delta').textContent = increaseDecimal.toFixed(2);
-            document.getElementById('motivation-text').textContent = `Каждый месяц промедления стоит вам ${formatNumber(monthlyLoss)}`;
+            document.getElementById('motivation-text').textContent = `Каждый месяц промедления стоит вам ${formatNumber(monthlyLoss).replace(currencySymbol, '')} ${currencySymbol}`;
             
-            // Update monthly recovery in offer block
             const recoveryElem = document.getElementById('monthly-recovery');
             if (recoveryElem) {
                 recoveryElem.textContent = formatNumber(monthlyLoss);
